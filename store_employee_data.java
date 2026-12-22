@@ -41,15 +41,13 @@ public class store_employee_data {
     }
 
     static String readString(Scanner sc, String prompt) {
-        while(true) {
-            System.out.print(prompt);
-            try{
-                return sc.nextLine();
-            }catch(NoSuchElementException e) {
-                System.out.println("Enter valid input !");
-            }
-        }
+    while (true) {
+        System.out.print(prompt);
+        String s = sc.nextLine().trim();
+        if (!s.isEmpty()) return s;
+        System.out.println("Input cannot be blank !");
     }
+}
 
 
     public static void main(String args[]) {
